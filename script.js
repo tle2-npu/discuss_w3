@@ -46,5 +46,29 @@ function renderTasks() {
 document.addEventListener('DOMContentLoaded', function() {
     renderTasks();
     
-    // TODO
+    const taskForm = document.getElementById('taskForm');
+
+    taskForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const title = document.getElementById('taskTitle').value;
+        const description = document.getElementById('taskDescription').value;
+        const dueDate = document.getElementById('taskDueDate').value;
+        const assignedTo = document.getElementById('assignedTo').value;
+
+        const newTask = {
+            id: Date.now(),
+            title: title,
+            description: description,
+            dueDate: dueDate,
+            assignedTo: assignedTo,
+            completed: false
+        };
+
+        tasks.push(newTask);
+
+        renderTasks();
+
+        taskForm.reset();
+    });
 });
