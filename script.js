@@ -21,6 +21,11 @@ function renderTasks() {
     tasks.forEach(task => {
         const taskItem = document.createElement('div');
         taskItem.className = 'card task-item';
+
+        if (task.dueDate < new Date().toISOString().split('T')[0] && !task.completed) {
+            taskItem.classList.add('border-danger');
+            taskItem.style.backgroundColor = '#ffe6e6';
+        }
         
         taskItem.innerHTML = `
             <div class="card-body">
@@ -29,10 +34,14 @@ function renderTasks() {
                         <div class="task-title">${task.title}</div>
                         <div class="task-description">${task.description}</div>
                         <div class="task-date">Due: ${task.dueDate}</div>
-                        ${task.assignedTo ? `<div class="task-date">Assigned to: ${task.assignedTo}</div>` : ''}
+                        <div class="task-date">
+                            Assigned to: ${task.assignedTo}
+                        </div>
                     </div>
                     <div class="task-actions">
-                        <!-- TODO -->
+                        <button class="btn btn-success btn-sm" onclick="completeTask(${task.id})">
+                            Complete
+                        </button>
                     </div>
                 </div>
             </div>

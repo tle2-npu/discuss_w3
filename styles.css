@@ -88,3 +88,7 @@ body {
 .task-completed .task-title {
     text-decoration: line-through;
 }
+
+.border-danger {
+    border: 2px solid red;
+}
